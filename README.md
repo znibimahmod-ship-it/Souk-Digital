@@ -42,6 +42,13 @@ Structure des Dossiers
 
 souk-digital/
 ├── README.md
+├── captures/
+│   ├── 01-architecture.png
+│   ├── 02-catalogue-filtres.png
+│   ├── 03-produit-detail.png
+│   ├── 04-panier-paiement-test.png
+│   ├── 05-espace-artisan.png
+│   └── 06-admin-validation.png
 ├── package.json
 ├── next.config.mjs
 ├── tailwind.config.js
@@ -65,7 +72,8 @@ souk-digital/
         └── api/checkout/route.js
 
 
-Schéma d'Architecture (Flux de Données)
+
+Schéma d'Architecture
 
 +-------------------------------------------------------------------+
 |                        Interface (Next.js App)                    |
@@ -87,6 +95,7 @@ Schéma d'Architecture (Flux de Données)
 | (Stripe Checkout)       |               | (Commande + Stock +     |
 |                         |               |  Vidage Panier)         |
 +-------------------------+               +-------------------------+
+
 
 
 3. Fonctionnalités & Rôles
@@ -122,9 +131,11 @@ Installer les dépendances :
 npm install
 
 
+
 Lancer l'application en mode développement :
 
 npm run dev
+
 
 
 Ouvrir le navigateur sur :
@@ -132,41 +143,36 @@ Ouvrir le navigateur sur :
 http://localhost:3000
 
 
+
 (Optionnel) Pour tester Stripe Checkout en mode test, ajouter STRIPE_SECRET_KEY=sk_test_... dans un fichier .env.local.
 
 5. Captures d'Écran et Démonstration
 
-Placez vos captures d'écran dans un dossier captures/ à la racine du projet et mettez à jour les chemins si nécessaire.
+Assurez-vous que le dossier captures/ (extrait depuis souk-digital-captures.zip) est placé à la racine du projet à côté de ce fichier.
 
-5.1. Catalogue et Filtres (/)
+5.1. Architecture Globale
 
+Description : Vue d'ensemble des interactions entre l'interface Next.js App Router, le store global Zustand (localStorage), la route /api/checkout et les modes de paiement test.
+
+5.2. Catalogue et Filtres (/)
 
 Description : Vue principale affichant les produits artisanaux filtrables par mot-clé, catégorie, ville et prix maximum.
 
-5.2. Détail Produit (/product/[id])
-
+5.3. Détail Produit (/product/[id])
 
 Description : Fiche détaillée présentant la description, la ville, l'artisan, le stock disponible et l'ajout au panier.
 
-5.3. Panier et Paiement Test (/cart)
+5.4. Panier et Paiement Test (/cart)
 
-
-Description : Gestion des quantités dans le panier et formulaire de validation en mode test.
-
-5.4. Confirmation de Commande (/success)
-
-
-Description : Écran de confirmation après validation de la commande et mise à jour du panier/stock.
+Description : Gestion des quantités dans le panier et validation de commande en Mode Test Rapide ou via Stripe Checkout (Test).
 
 5.5. Espace Artisan (/artisan)
 
-
-Description : Formulaire d'ajout d'un nouveau produit et suivi des articles/commandes.
+Description : Formulaire d'ajout d'un nouveau produit artisanal et suivi des produits et du stock.
 
 5.6. Back-Office Administrateur (/admin)
 
-
-Description : Statistiques de test et gestion de la validation des artisans (Valider / Rejeter).
+Description : Indicateurs de test et gestion de la validation des artisans (Valider / Rejeter).
 
 6. Limites Actuelles et Améliorations Futures
 
