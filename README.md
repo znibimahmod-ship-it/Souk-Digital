@@ -2,17 +2,45 @@ Rapport de Projet : Souk Digital (Marketplace Artisanat Marocain)
 
 Table des Matières
 
-Présentation du Projet
+1. Présentation du Projet
 
-Architecture Technique
+2. Architecture Technique & Stack
 
-Fonctionnalités & Rôles
+Badges & Technologies Utilisées
 
-Installation et Exécution
+Schéma d'Architecture
 
-Captures d'Écran et Démonstration
+Structure des Dossiers
 
-Limites Actuelles et Améliorations Futures
+3. Prérequis
+
+4. Partie Front-end
+
+Store Zustand & Persistance (localStorage)
+
+Sélecteur de Rôle (Navbar.jsx)
+
+Catalogue et Filtres (/)
+
+Détail Produit (/product/[id])
+
+Panier et Paiement Test (/cart & /success)
+
+Espace Artisan (/artisan)
+
+Back-Office Administrateur (/admin)
+
+5. Partie Back-end
+
+Route Handler /api/checkout (Stripe Mode Test & Simulation)
+
+Gestion des Commandes, du Stock et de la Validation
+
+6. Installation, Exécution et Synchronisation Git
+
+7. Captures d'Écran et Démonstration
+
+8. Limites Actuelles et Améliorations Futures
 
 1. Présentation du Projet
 
@@ -20,26 +48,17 @@ Souk Digital est une application web de commerce électronique dédiée à la va
 
 L'objectif de cette version MVP (réalisée en 1 semaine) est de proposer une base claire, fonctionnelle et facile à présenter :
 
-Parcours client complet (recherche, filtrage, fiche produit, panier, commande test).
+Parcours client complet : recherche par mot-clé, filtrage par catégorie, ville et prix maximum, consultation de la fiche produit, gestion du panier et validation d'une commande test.
 
-Gestion simplifiée des rôles (Visiteur / Client, Artisan, Administrateur).
+Gestion simplifiée des rôles : bascule rapide entre Visiteur / Client, Artisan et Administrateur.
 
-Persistance locale des données via Zustand et localStorage.
+Persistance locale des données : gestion d'état centralisée via Zustand et persistance automatique dans localStorage.
 
-2. Architecture Technique
-## Prérequis & Stack Technique
+Paiement test : simulation locale intégrée accompagnée d'une route API /api/checkout (Stripe Mode Test optionnel).
 
-[![Next.js](https://img.shields.io/badge/Next.js%2015-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React%2019-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![Zustand](https://img.shields.io/badge/Zustand-433E38?style=for-the-badge&logo=react)](https://zustand-demo.pmnd.rs/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Stripe](https://img.shields.io/badge/Stripe%20Test%20Mode-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://stripe.com/)
-[![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)](https://git-scm.com/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/)
-[![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+2. Architecture Technique & Stack
 
-
-Stack Utilisée
+Badges & Technologies Utilisées
 
 Framework : Next.js (App Router)
 
@@ -48,41 +67,6 @@ Gestion d'état : Zustand (avec middleware persist vers localStorage)
 Interface & Style : Tailwind CSS + Lucide React
 
 Paiement Test : Simulation locale intégrée + route API /api/checkout (Stripe Mode Test optionnel)
-
-Structure des Dossiers
-
-souk-digital/
-├── README.md
-├── captures/
-│   ├── 01-architecture.png
-│   ├── 02-catalogue-filtres.png
-│   ├── 03-produit-detail.png
-│   ├── 04-panier-paiement-test.png
-│   ├── 05-espace-artisan.png
-│   └── 06-admin-validation.png
-├── package.json
-├── next.config.mjs
-├── tailwind.config.js
-├── postcss.config.mjs
-└── src/
-    ├── data/
-    │   └── mockData.js
-    ├── store/
-    │   └── useStore.js
-    ├── components/
-    │   └── Navbar.jsx
-    └── app/
-        ├── layout.js
-        ├── globals.css
-        ├── page.js
-        ├── product/[id]/page.js
-        ├── cart/page.js
-        ├── artisan/page.js
-        ├── admin/page.js
-        ├── success/page.js
-        └── api/checkout/route.js
-
-
 
 Schéma d'Architecture
 
@@ -109,33 +93,224 @@ Schéma d'Architecture
 
 
 
-3. Fonctionnalités & Rôles
+Structure des Dossiers
+
+souk-digital/
+├── README.md
+├── generate_captures.py
+├── captures/
+│   ├── 01-architecture.png
+│   ├── 02-catalogue-filtres.png
+│   ├── 03-produit-detail.png
+│   ├── 04-panier-paiement-test.png
+│   ├── 05-espace-artisan.png
+│   ├── 06-admin-validation.png
+│   └── 07-Architecture.png
+├── package.json
+├── next.config.mjs
+├── tailwind.config.js
+├── postcss.config.mjs
+└── src/
+    ├── data/
+    │   └── mockData.js
+    ├── store/
+    │   └── useStore.js
+    ├── components/
+    │   └── Navbar.jsx
+    └── app/
+        ├── layout.js
+        ├── globals.css
+        ├── page.js
+        ├── product/[id]/page.js
+        ├── cart/page.js
+        ├── artisan/page.js
+        ├── admin/page.js
+        ├── success/page.js
+        └── api/checkout/route.js
+
+
+
+3. Prérequis
+
+Node.js (version LTS recommandée) et npm installés sur la machine.
+
+Git configuré en local et un dépôt GitHub (znibimahmod-ship-it/Souk-Digital).
+
+(Optionnel) Une clé secrète Stripe en mode test (STRIPE_SECRET_KEY=sk_test_...) dans un fichier .env.local pour tester la session Stripe Checkout.
+
+(Optionnel) Python 3 avec la bibliothèque Pillow (pip install pillow) pour régénérer les visuels via generate_captures.py.
+
+4. Partie Front-end
+
+Store Zustand & Persistance (localStorage)
+
+Le store global (src/store/useStore.js) centralise le rôle actif (role), les produits (products), les artisans (artisans), le panier (cart) et les commandes (orders), tout en synchronisant l'état avec localStorage.
+
+// src/store/useStore.js
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+
+export const useStore = create(
+  persist(
+    (set) => ({
+      role: "client", // "client" | "artisan" | "admin"
+      cart: [],
+      orders: [],
+      setRole: (role) => set({ role }),
+      addToCart: (product) =>
+        set((state) => {
+          const existing = state.cart.find((item) => item.id === product.id);
+          if (existing) {
+            return {
+              cart: state.cart.map((item) =>
+                item.id === product.id ? { ...item, qty: item.qty + 1 } : item
+              ),
+            };
+          }
+          return { cart: [...state.cart, { ...product, qty: 1 }] };
+        }),
+    }),
+    { name: "souk-digital-storage" }
+  )
+);
+
+
 
 Sélecteur de Rôle (Navbar.jsx)
 
 Permet de basculer facilement entre trois profils pour tester les parcours :
 
-Visiteur / Client :
+Visiteur / Client : navigation dans le catalogue, filtrage, fiche produit, panier et commande test.
 
-Consultation du catalogue et filtrage par recherche, catégorie, ville et prix maximum.
+Artisan : accès à /artisan pour ajouter des produits et suivre leur stock ainsi que les commandes.
 
-Affichage uniquement des produits liés aux artisans dont le statut est approved.
+Administrateur : accès à /admin pour suivre les indicateurs de test et valider (approved) ou rejeter (rejected) les artisans.
 
-Consultation des détails d'un produit, ajout au panier, modification des quantités et passage d'une commande test.
+Catalogue et Filtres (/)
 
-Artisan :
+Vue principale affichant uniquement les produits liés aux artisans dont le statut est approved, avec filtrage par mot-clé, catégorie, ville et prix maximum.
 
-Accès à /artisan pour ajouter un nouveau produit artisanal (titre, catégorie, ville, prix en MAD, stock).
+// src/app/page.js
+const visibleProducts = products.filter((p) => {
+  const artisan = artisans.find((a) => a.id === p.artisanId);
+  const isApproved = artisan?.status === "approved";
+  const matchSearch = p.title.toLowerCase().includes(search.toLowerCase());
+  const matchCategory = category === "all" || p.category === category;
+  const matchCity = city === "all" || p.city === city;
+  const matchPrice = p.price <= maxPrice;
+  return isApproved && matchSearch && matchCategory && matchCity && matchPrice;
+});
 
-Consultation de la liste des produits et du compteur de commandes.
 
-Administrateur :
 
-Accès à /admin pour consulter les indicateurs de test (total produits, commandes test, chiffre d'affaires test).
+Détail Produit (/product/[id])
 
-Validation (approved) ou rejet (rejected) des artisans.
+Fiche détaillée présentant la description, la ville, l'artisan, le stock disponible et le bouton d'ajout au panier.
 
-4. Installation et Exécution
+// src/app/product/[id]/page.js
+<button
+  onClick={() => addToCart(product)}
+  disabled={product.stock <= 0}
+  className="bg-amber-800 text-white px-4 py-2 rounded disabled:opacity-50"
+>
+  {product.stock > 0 ? "Ajouter au panier" : "Rupture de stock"}
+</button>
+
+
+
+Panier et Paiement Test (/cart & /success)
+
+Gestion des quantités dans le panier, calcul du total et validation de commande en Mode Test Rapide ou via Stripe Checkout (Test) avant redirection vers /success.
+
+// src/app/cart/page.js
+async function handleCheckout() {
+  const res = await fetch("/api/checkout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ items: cart }),
+  });
+  const data = await res.json();
+  if (data.ok) {
+    clearCart();
+  }
+}
+
+
+
+Espace Artisan (/artisan)
+
+Formulaire d'ajout d'un nouveau produit artisanal (titre, catégorie, ville, prix en MAD, stock) et suivi des produits et commandes.
+
+// src/app/artisan/page.js
+function handleCreateProduct(e) {
+  e.preventDefault();
+  addProduct({
+    title,
+    category,
+    city,
+    price: Number(price),
+    stock: Number(stock),
+  });
+}
+
+
+
+Back-Office Administrateur (/admin)
+
+Indicateurs de test (total produits, commandes test, chiffre d'affaires test) et gestion de la validation des artisans (Valider / Rejeter).
+
+// src/app/admin/page.js
+<div className="flex gap-2">
+  <button onClick={() => updateArtisanStatus(artisan.id, "approved")}>
+    Valider
+  </button>
+  <button onClick={() => updateArtisanStatus(artisan.id, "rejected")}>
+    Rejeter
+  </button>
+</div>
+
+
+
+5. Partie Back-end
+
+Route Handler /api/checkout (Stripe Mode Test & Simulation)
+
+La route serveur Next.js (src/app/api/checkout/route.js) reçoit les articles du panier, calcule le montant total et prépare la réponse de paiement test (avec prise en charge optionnelle de STRIPE_SECRET_KEY en mode test).
+
+// src/app/api/checkout/route.js
+import { NextResponse } from "next/server";
+
+export async function POST(req) {
+  try {
+    const { items = [] } = await req.json();
+    const totalMad = items.reduce(
+      (acc, item) => acc + Number(item.price || 0) * Number(item.qty || 1),
+      0
+    );
+
+    return NextResponse.json({
+      ok: true,
+      mode: process.env.STRIPE_SECRET_KEY ? "stripe-test" : "local-test",
+      totalMad,
+      redirectUrl: "/success",
+    });
+  } catch {
+    return NextResponse.json(
+      { ok: false, message: "Erreur lors de l'initialisation du paiement test" },
+      { status: 400 }
+    );
+  }
+}
+
+
+
+Gestion des Commandes, du Stock et de la Validation
+
+Stock & Commandes : lors d'une commande test, les quantités commandées sont prises en compte, une commande est ajoutée à l'historique et le panier est vidé.
+
+Modération des artisans : le statut d'un artisan (pending, approved, rejected) contrôle directement la visibilité de ses produits dans le catalogue public.
+
+6. Installation, Exécution et Synchronisation Git
 
 Installer les dépendances :
 
@@ -155,41 +330,49 @@ http://localhost:3000
 
 
 
-(Optionnel) Pour tester Stripe Checkout en mode test, ajouter STRIPE_SECRET_KEY=sk_test_... dans un fichier .env.local.
+(Optionnel) Pour tester Stripe Checkout en mode test, ajouter STRIPE_SECRET_KEY=sk_test_... dans .env.local.
 
-## 5. Captures d'Écran et Démonstration
+Synchroniser le projet avec Git et GitHub :
 
-### 5.1. Architecture Globale
-Vue d'ensemble des interactions entre l'interface Next.js App Router, le store global Zustand (`localStorage`), la route `/api/checkout` et les modes de paiement test.
+git add .
+git commit -m "docs: complete README report with badges and captures"
+git push -u origin main
 
-![Architecture Globale](captures/01-architecture.png)
 
-### 5.2. Catalogue et Filtres (`/`)
+
+(Si un rebase ou un conflit survient lors d'un git pull --rebase origin main, corriger le fichier concerné puis exécuter git add . suivi de git rebase --continue et git push -u origin main).
+
+7. Captures d'Écran et Démonstration
+
+7.1. Architecture Globale
+
+Vue d'ensemble des interactions entre l'interface Next.js App Router, le store global Zustand (localStorage), la route /api/checkout et les modes de paiement test.
+
+7.2. Catalogue et Filtres (/)
+
 Vue principale affichant les produits artisanaux filtrables par mot-clé, catégorie, ville et prix maximum.
 
-![Catalogue et Filtres](captures/02-catalogue-filtres.png)
+7.3. Détail Produit (/product/[id])
 
-### 5.3. Détail Produit (`/product/[id]`)
 Fiche détaillée présentant la description, la ville, l'artisan, le stock disponible et l'ajout au panier.
 
-![Détail Produit](captures/03-produit-detail.png)
+7.4. Panier et Paiement Test (/cart)
 
-### 5.4. Panier et Paiement Test (`/cart`)
-Gestion des quantités dans le panier et validation de commande en **Mode Test Rapide** ou via **Stripe Checkout (Test)**.
+Gestion des quantités dans le panier et validation de commande en Mode Test Rapide ou via Stripe Checkout (Test).
 
-![Panier et Paiement Test](captures/04-panier-paiement-test.png)
+7.5. Espace Artisan (/artisan)
 
-### 5.5. Espace Artisan (`/artisan`)
 Formulaire d'ajout d'un nouveau produit artisanal et suivi des produits et du stock.
 
-![Espace Artisan](captures/05-espace-artisan.png)
+7.6. Back-Office Administrateur (/admin)
 
-### 5.6. Back-Office Administrateur (`/admin`)
-Indicateurs de test et gestion de la validation des artisans (**Valider** / **Rejeter**).
+Indicateurs de test et gestion de la validation des artisans (Valider / Rejeter).
 
-![Back-Office Administrateur](captures/06-admin-validation.png)
+7.7. Schéma d'Architecture (Visuel)
 
-6. Limites Actuelles et Améliorations Futures
+Diagramme visuel de l'architecture technique de Souk Digital.
+
+8. Limites Actuelles et Améliorations Futures
 
 Données locales : Les données initiales et les commandes sont stockées côté client (Zustand + localStorage) sans base de données distante.
 
