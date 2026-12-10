@@ -39,10 +39,17 @@ L'objectif de cette version MVP (réalisée en 1 semaine) est de proposer une ba
 - **Interface & Style** : Tailwind CSS + Lucide React
 - **Paiement Test** : Simulation locale intégrée + route API `/api/checkout` (Stripe Mode Test optionnel)
 
-### Structure des Dossiers
+### 📁 Structure des dossiers
 
+```text
 souk-digital/
+│
 ├── README.md
+├── package.json
+├── next.config.mjs
+├── tailwind.config.js
+├── postcss.config.mjs
+│
 ├── captures/
 │   ├── 01-architecture.png
 │   ├── 02-catalogue-filtres.png
@@ -51,27 +58,43 @@ souk-digital/
 │   ├── 05-espace-artisan.png
 │   ├── 06-admin-validation.png
 │   └── 07-Architecture.png
-├── package.json
-├── next.config.mjs
-├── tailwind.config.js
-├── postcss.config.mjs
+│
 └── src/
+    │
     ├── data/
     │   └── mockData.js
+    │
     ├── store/
     │   └── useStore.js
+    │
     ├── components/
     │   └── Navbar.jsx
+    │
     └── app/
         ├── layout.js
         ├── globals.css
         ├── page.js
-        ├── product/[id]/page.js
-        ├── cart/page.js
-        ├── artisan/page.js
-        ├── admin/page.js
-        ├── success/page.js
-        └── api/checkout/route.js
+        │
+        ├── product/
+        │   └── [id]/
+        │       └── page.js
+        │
+        ├── cart/
+        │   └── page.js
+        │
+        ├── artisan/
+        │   └── page.js
+        │
+        ├── admin/
+        │   └── page.js
+        │
+        ├── success/
+        │   └── page.js
+        │
+        └── api/
+            └── checkout/
+                └── route.js
+```
 
 ### Schéma d'Architecture
 
