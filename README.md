@@ -145,29 +145,24 @@ Vue d'ensemble des interactions entre l'interface Next.js App Router, le store g
 
 ![Architecture Globale](captures/01-architecture.png)
 
-// src/store/useStore.js
 "use client";
 
-import { create } from "zustand";
+`import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { initialProducts, initialArtisans } from "@/data/mockData";
-
 export const useStore = create(
   persist(
     (set, get) => ({
       role: "client",
-
       setRole: (role) => set({ role }),
-
       products: initialProducts,
       artisans: initialArtisans,
-
       cart: [],
       orders: [],
     }),
     { name: "souk-digital-storage" }
   )
-);
+);`
 
 ### 5.2. Catalogue et Filtres (`/`)
 Vue principale affichant les produits artisanaux filtrables par mot-clé, catégorie, ville et prix maximum.
