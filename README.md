@@ -146,33 +146,37 @@ http://localhost:3000
 
 (Optionnel) Pour tester Stripe Checkout en mode test, ajouter STRIPE_SECRET_KEY=sk_test_... dans un fichier .env.local.
 
-5. Captures d'Écran et Démonstration
+## 5. Captures d'Écran et Démonstration
 
-Assurez-vous que le dossier captures/ (extrait depuis souk-digital-captures.zip) est placé à la racine du projet à côté de ce fichier.
+### 5.1. Architecture Globale
+Vue d'ensemble des interactions entre l'interface Next.js App Router, le store global Zustand (`localStorage`), la route `/api/checkout` et les modes de paiement test.
 
-5.1. Architecture Globale
+![Architecture Globale](captures/01-architecture.png)
 
-Description : Vue d'ensemble des interactions entre l'interface Next.js App Router, le store global Zustand (localStorage), la route /api/checkout et les modes de paiement test.
+### 5.2. Catalogue et Filtres (`/`)
+Vue principale affichant les produits artisanaux filtrables par mot-clé, catégorie, ville et prix maximum.
 
-5.2. Catalogue et Filtres (/)
+![Catalogue et Filtres](captures/02-catalogue-filtres.png)
 
-Description : Vue principale affichant les produits artisanaux filtrables par mot-clé, catégorie, ville et prix maximum.
+### 5.3. Détail Produit (`/product/[id]`)
+Fiche détaillée présentant la description, la ville, l'artisan, le stock disponible et l'ajout au panier.
 
-5.3. Détail Produit (/product/[id])
+![Détail Produit](captures/03-produit-detail.png)
 
-Description : Fiche détaillée présentant la description, la ville, l'artisan, le stock disponible et l'ajout au panier.
+### 5.4. Panier et Paiement Test (`/cart`)
+Gestion des quantités dans le panier et validation de commande en **Mode Test Rapide** ou via **Stripe Checkout (Test)**.
 
-5.4. Panier et Paiement Test (/cart)
+![Panier et Paiement Test](captures/04-panier-paiement-test.png)
 
-Description : Gestion des quantités dans le panier et validation de commande en Mode Test Rapide ou via Stripe Checkout (Test).
+### 5.5. Espace Artisan (`/artisan`)
+Formulaire d'ajout d'un nouveau produit artisanal et suivi des produits et du stock.
 
-5.5. Espace Artisan (/artisan)
+![Espace Artisan](captures/05-espace-artisan.png)
 
-Description : Formulaire d'ajout d'un nouveau produit artisanal et suivi des produits et du stock.
+### 5.6. Back-Office Administrateur (`/admin`)
+Indicateurs de test et gestion de la validation des artisans (**Valider** / **Rejeter**).
 
-5.6. Back-Office Administrateur (/admin)
-
-Description : Indicateurs de test et gestion de la validation des artisans (Valider / Rejeter).
+![Back-Office Administrateur](captures/06-admin-validation.png)
 
 6. Limites Actuelles et Améliorations Futures
 
