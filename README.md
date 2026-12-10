@@ -178,6 +178,8 @@ Vue principale affichant les produits artisanaux filtrables par mot-clé, catég
 ![Catalogue et Filtres](captures/02-catalogue-filtres.png)
 
 // src/app/page.js
+
+```
 const approvedIds = artisans.filter((a) => a.status === "approved").map((a) => a.id);
 
 const filtered = products.filter((p) => {
@@ -189,12 +191,17 @@ const filtered = products.filter((p) => {
   return isApproved && matchSearch && matchCat && matchCity && matchPrice;
 });
 
+```
+
 ### 5.3. Détail Produit (`/product/[id]`)
 Fiche détaillée présentant la description, la ville, l'artisan, le stock disponible et l'ajout au panier.
 
 ![Détail Produit](captures/03-produit-detail.png)
 
 // src/app/product/[id]/page.js
+
+```
+
 <button
   disabled={product.stock === 0}
   onClick={() => {
@@ -206,12 +213,17 @@ Fiche détaillée présentant la description, la ville, l'artisan, le stock disp
   Ajouter et commander
 </button>
 
+```
+
 ### 5.4. Panier et Paiement Test (`/cart`)
 Gestion des quantités dans le panier et validation de commande en **Mode Test Rapide** ou via **Stripe Checkout (Test)**.
 
 ![Panier et Paiement Test](captures/04-panier-paiement-test.png)
 
 // src/app/api/checkout/route.js
+
+```
+
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 
@@ -244,12 +256,17 @@ export async function POST(req) {
   }
 }
 
+```
+
 ### 5.5. Espace Artisan (`/artisan`)
 Formulaire d'ajout d'un nouveau produit artisanal et suivi des produits et du stock.
 
 ![Espace Artisan](captures/05-espace-artisan.png)
 
 // src/app/artisan/page.js
+
+```
+
 addProduct({
   title,
   category,
@@ -260,12 +277,17 @@ addProduct({
   description: "Création artisanale ajoutée depuis l'espace artisan.",
 });
 
+```
+
 ### 5.6. Back-Office Administrateur (`/admin`)
 Indicateurs de test et gestion de la validation des artisans (**Valider** / **Rejeter**).
 
 ![Back-Office Administrateur](captures/06-admin-validation.png)
 
 // src/app/admin/page.js
+
+```
+
 <button
   onClick={() => updateArtisanStatus(artisan.id, "approved")}
   className="bg-emerald-600 text-white px-3 py-1 rounded text-xs"
@@ -278,6 +300,8 @@ Indicateurs de test et gestion de la validation des artisans (**Valider** / **Re
 >
   Rejeter
 </button>
+
+```
 
 ---
 
